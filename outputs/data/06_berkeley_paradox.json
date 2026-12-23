@@ -1,0 +1,62 @@
+{
+  "by_department": [
+    {
+      "dept": "A",
+      "men_apps": 825,
+      "men_adm": 512,
+      "women_apps": 108,
+      "women_adm": 89,
+      "men_rate": 0.621,
+      "women_rate": 0.824
+    },
+    {
+      "dept": "B",
+      "men_apps": 560,
+      "men_adm": 353,
+      "women_apps": 25,
+      "women_adm": 17,
+      "men_rate": 0.63,
+      "women_rate": 0.68
+    },
+    {
+      "dept": "C",
+      "men_apps": 325,
+      "men_adm": 120,
+      "women_apps": 593,
+      "women_adm": 202,
+      "men_rate": 0.369,
+      "women_rate": 0.341
+    },
+    {
+      "dept": "D",
+      "men_apps": 417,
+      "men_adm": 138,
+      "women_apps": 375,
+      "women_adm": 131,
+      "men_rate": 0.331,
+      "women_rate": 0.349
+    },
+    {
+      "dept": "E",
+      "men_apps": 191,
+      "men_adm": 53,
+      "women_apps": 393,
+      "women_adm": 94,
+      "men_rate": 0.277,
+      "women_rate": 0.239
+    },
+    {
+      "dept": "F",
+      "men_apps": 373,
+      "men_adm": 22,
+      "women_apps": 341,
+      "women_adm": 24,
+      "men_rate": 0.059,
+      "women_rate": 0.07
+    }
+  ],
+  "overall": {
+    "men": 0.4451876625789669,
+    "women": 0.30354223433242505
+  }
+}

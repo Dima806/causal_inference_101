@@ -1,0 +1,61 @@
+# ---------------------------------------------------------------------------
+# causal_inference_101 — single source of every knob.
+# Read through src/config.py (pydantic-validated). Do NOT hardcode these
+# numbers in notebooks, the app, or tests.
+#
+# All scenarios use logistic structural equations and SHARED-noise potential
+# outcomes Y(0), Y(1), so the per-unit treatment effect — and hence the ATE —
+# is known by construction. The ATE estimand everywhere is the risk difference
+#   ATE = E[Y(1) - Y(0)].
+# ---------------------------------------------------------------------------
+
+seed: 20240501        # master seed; scenarios derive child seeds from it
+n: 4000               # default sample size (small: runs in seconds on 2 cores)
+
+scenarios:
+
+  # Simpson's paradox: severity confounds treatment and recovery.
+  # Planted effect is POSITIVE in every stratum; the naive estimate goes NEGATIVE.
+  medical:
+    n: 4000
+    p_severe: 0.5           # P(severe)
+    # treatment assignment  logit P(T=1 | S) = t_intercept + confounding * S
+    t_intercept: -0.8       # mild patients: P(T)=0.31
+    confounding: 2.2        # severe patients: P(T)=0.80  -> strong confounding
+    # recovery  logit P(Y=1 | T, S) = y_intercept + effect * T + severity_penalty * S
+    y_intercept: 0.4
+    effect: 1.0             # PLANTED positive treatment effect (log-odds)
+    severity_penalty: -2.5  # severe patients recover much less
+
+  # Self-selection: a continuous confounder (prior engagement) lifts both the
+  # chance of getting the promo and the chance of buying. Naive OVERSTATES.
+  # Continuous confounder => continuous propensity (nice overlap picture).
+  marketing:
+    n: 4000
+    t_intercept: -0.3
+    confounding: 1.5        # engagement -> P(promo)
+    y_intercept: -0.2
+    effect: 0.8             # PLANTED positive promo effect (log-odds)
+    engagement_on_outcome: 1.8
+
+  # Collider: treatment is RANDOMIZED (no confounding) and there is NO true
+  # effect. A third variable is a common effect of treatment and outcome;
+  # adjusting for it manufactures a spurious association from nothing.
+  collider:
+    n: 4000
+    p_treat: 0.5            # randomized
+    y_intercept: 0.0
+    effect: 0.0            # NO true effect
+    # collider  logit P(K=1 | T, Y) = k_intercept + k_treat * T + k_outcome * Y
+    k_intercept: -1.0
+    k_treat: 2.5
+    k_outcome: 2.5
+
+# Estimator defaults
+ipw:
+  stabilized: true          # use stabilized weights P(T=t)/P(T=t|X)
+  clip: 0.01                # clip propensities to [clip, 1 - clip] for positivity
+
+# Confounding sweep for the "watch the sign flip" figure (notebook 03 / app)
+sweep:
+  confounding_grid: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]

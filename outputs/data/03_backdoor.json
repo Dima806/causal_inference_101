@@ -1,0 +1,12 @@
+{
+  "treatment": "treatment",
+  "outcome": "recovery",
+  "covariate_roles": {
+    "severity": "confounder"
+  },
+  "backdoor_set": [
+    "severity"
+  ],
+  "do_not_adjust": [],
+  "adjusting_for_collider_valid": {}
+}

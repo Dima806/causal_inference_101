@@ -1,0 +1,14 @@
+{
+  "treatment": "treatment",
+  "outcome": "outcome",
+  "covariate_roles": {
+    "collider": "collider"
+  },
+  "backdoor_set": [],
+  "do_not_adjust": [
+    "collider"
+  ],
+  "adjusting_for_collider_valid": {
+    "collider": false
+  }
+}
